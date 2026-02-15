@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de bord E-commerce</title>
+    <link rel="stylesheet" href="../bootstrap-5.3.8-dist/css/bootstrap.min.css">
+
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .sidebar {
+            height: 100vh;
+            background: #212529;
+        }
+
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 15px;
+        }
+
+        .sidebar a:hover {
+            background: #343a40;
+        }
+
+        .stat-card {
+            border-left: 5px solid #0d6efd;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container-fluid">
+        <div class="row">
+
+            <!-- Sidebar -->
+            <div class="col-md-2 sidebar">
+                <h4 class="text-white p-3">Admin Panel</h4>
+                <a href="./Produit.html">Produits</a>
+                <a href="./commande.html">Commandes</a>
+                <a href="./client.html">Clients</a>
+                <a href="./promotion.html">Promotions</a>
+                <a href="./deconnexion.html">Déconnexion</a>
+
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-10 p-4">
+
+                <h2 class="mb-4">Tableau de Bord</h2>
+
+                <!-- Statistiques -->
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="card stat-card shadow">
+                            <div class="card-body">
+                                <h6>Total Commandes</h6>
+                                <h3>125</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="card stat-card shadow">
+                            <div class="card-body">
+                                <h6>Revenus</h6>
+                                <h3>1 250 000 FCFA</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="card stat-card shadow">
+                            <div class="card-body">
+                                <h6>Clients</h6>
+                                <h3>85</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="card stat-card shadow">
+                            <div class="card-body">
+                                <h6>Produits</h6>
+                                <h3>40</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Graphique -->
+                <div class="card shadow mb-4">
+                    <div class="card-body">
+                        <h5>Statistiques des Ventes</h5>
+                        <canvas id="salesChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Tableau Commandes -->
+                <div class="card shadow">
+                    <div class="card-body">
+                        <h5>Liste des Commandes</h5>
+
+                        <table class="table table-striped mt-3">
+                            <thead>
+                                <tr>
+                                    <th>n*</th>
+                                    <th>Client</th>
+                                    <th>Date</th>
+                                    <th>Montant</th>
+                                    <th>Statut</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>Jean Dupont</td>
+                                    <td>15/02/2026</td>
+                                    <td>120 000 FCFA</td>
+                                    <td><span class="badge bg-warning">En attente</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>2</td>
+                                    <td>Alice Martin</td>
+                                    <td>14/02/2026</td>
+                                    <td>85 000 FCFA</td>
+                                    <td><span class="badge bg-success">Payée</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>3</td>
+                                    <td>Paul K.</td>
+                                    <td>13/02/2026</td>
+                                    <td>45 000 FCFA</td>
+                                    <td><span class="badge bg-info">Expédiée</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>4</td>
+                                    <td>Sophie L.</td>
+                                    <td>12/02/2026</td>
+                                    <td>200 000 FCFA</td>
+                                    <td><span class="badge bg-danger">Annulée</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('salesChart');
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin'],
+                datasets: [{
+                    label: 'Ventes (FCFA)',
+                    data: [500000, 800000, 650000, 900000, 750000, 1100000],
+                    borderWidth: 1
+                }]
+            }
+        });
+    </script>
+
+</body>
+
+</html>

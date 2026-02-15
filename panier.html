@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panier</title>
+    <link rel="stylesheet" href="./bootstrap-5.3.8-dist/css/bootstrap.min.css">
+
+</head>
+
+<body class="bg-light">
+
+    <div class="container mt-5">
+
+        <h2 class="mb-4">🛒 Mon Panier</h2>
+
+        <div class="card shadow">
+            <div class="card-body">
+
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Produit</th>
+                            <th>Prix</th>
+                            <th>Quantité</th>
+                            <th>Total</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="cart-body">
+
+                        <tr>
+                            <td>Chaussure Sport</td>
+                            <td class="price">45000</td>
+                            <td>
+                                <div class="input-group">
+                                    <button class="btn btn-outline-secondary" >-</button>
+                                    <input type="text" class="form-control text-center quantity" >
+                                    <button class="btn btn-outline-secondary" ">+</button>
+                                </div>
+                            </td>
+                            <td class="item-total">45000</td>
+                            <td>
+                                <button class="btn btn-danger btn-sm" >X</button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Montre Élégante</td>
+                            <td class="price">80000</td>
+                            <td>
+                                <div class="input-group">
+                                    <button class="btn btn-outline-secondary">-</button>
+                                    <input type="text" class="form-control text-center quantity" >
+                                    <button class="btn btn-outline-secondary">+</button>
+                                </div>
+                            </td>
+                            <td class="item-total">80000</td>
+                            <td>
+                                <button class="btn btn-danger btn-sm">X</button>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+                <hr>
+
+                <div class="text-end">
+                    <h4>Total Général : <span id="grand-total">125000</span> FCFA</h4>
+                    <button class="btn btn-success mt-3">Passer au paiement</button>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+
+</body>
+
+</html>
